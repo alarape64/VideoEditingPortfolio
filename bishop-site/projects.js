@@ -30,7 +30,7 @@ window.SITE = {
     { quote: "[Paste Triowave's testimonial here]", name: "Triowave", handle: "officialcanozia" }
   ],
 
-  contact: { email: "danielfaina25@gmail.com", whatsapp: "+2348146734535", instagram: "fasina_daniel", tiktok: "danielfasina" },
+  contact: { formEndpoint: "https://formsubmit.co/ajax/danielfaina25@gmail.com", email: "danielfaina25@gmail.com", whatsapp: "+2348146734535", instagram: "fasina_daniel", tiktok: "danielfasina" },
 
   collections: [
     { title: "Comedy Skit Editing",
