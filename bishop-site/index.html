@@ -84,6 +84,11 @@ footer{margin-top:clamp(56px,9vw,104px);border-top:1px solid var(--ln);padding:2
 @media(max-width:820px){#hc,#wg{grid-template-columns:repeat(2,1fr)}.hero,.ab,.cf{grid-template-columns:1fr}.nl a:not(.b){display:none}.em svg{width:170px;height:272px}.ab .vf{max-width:260px}}
 @media(max-width:480px){.card h3{font-size:18px}.card{padding:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.sweep{display:none}}
+@media (hover:hover) and (pointer:fine){
+  body{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHwSURBVEhLY6Ar4OfndwBiASiXuoCPT9CDn1/wP9D85yA2VJh6AOjyBIgFEAy0ZD5VfQOzQEdb67+YmDjMkvcgcagSygDQIGD4C/73cHP+f//68f8Bfp5w3wA9sp2LS1QCqpQ8gGzB1zc3wXj+zN7/srJyEEv4BD8AfZQBVU464OER1gAZZGxkALcAhEG+CQ8JQPbNcZBaqDbiAdAHCiADQHGAbAEMb1m78L+qijLMkh9A31RAtRIHgBYIgDSDggSbBSD8/N6Z/6lJsSi+4eUVsoAaQRjANGIzHBmDfAMKSiSL2hkY5DmgxuAGQIXfQRrePr2M1WBkDFJTXZ6PbMl1gr4Bhut9kOIbFw5gNRSGly6Y8r+prhSMUZMz2KLpOH1DjAV7ti5HMxAT40wAQIn9IAUgQ5ANPbR7LZx96vBmJMMElgPpBmQMMhyUYKBGogJ0C0DhDAuC+OgwuCWwfAFUvx6qlTgAdRE4jJENh2GQ6zF9wW8A1U4YAF0ELEEF/0+f1A43HCgGLPAEjoPYIJdT5Aug4n6QJlj5AzGc3wCCqeALoGJQRKEYDpUCWb4eJE6RL4AGFmAzHASo5At5DqDhoGSGVTGyL0CJYEJ3439xaOUExA1QZeQDZF8gSlawj88T6QPCAOYLJIMDoFJYAAMDALNy/suDvN50AAAAAElFTkSuQmCC") 3 2,auto}
+  a[href],button:not(:disabled),summary{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHpSURBVEhLvVU/SAJRHL5RRL07w/4IpUSJEJYEhoGERZFSUVQQBFEIgW2NjW6ObTVFU7QEjg0NDQ1CS9DSGE215Wbb6/fdvXe80xMvPfrgw+e73+/73vfu+VT+Faqq5oka/+otQiG9oKo6I/1PjPm0d6CVH5kGJsnk2tM0wiAVHWFD4bAw+cY8L+kPJET7r7O1yTj7OiywneS4lYaC3Pv9kWFe2htkA1beMHizOsfGIhHTJKQ3KFGZl/8dgcBAEkKZ0ahlACLN/tSEnKaOWt7mHpQgDgG8A9lA8GEzxxLDg4aJpmo/lOaMt7oDGWhoxpY4GYCNUpGdpJO2NMFgOMslukM0OonLRBpspWRUVZSYj8t0BhU20dA8XncUlomaynxKNnnrmob29R3FHwcrjqKCd8Usq+ZmDNqPs2F02TGNG4On7YUWwXZ2PAD04BEFEJFFn3fz1vh1b0kS027psyIT4jgwXNKOVgPss9iC0nTCMhG/C6qv8VZ34Csy9lgWF8Tq21Ooad7eHbQiukF1drWcscRpji48rY4xVt5XCio+R5O4f0xxNW3SgxRUjBdlE+ePYF7DfF8pSPDUSRzwKEXMR+I4Zo7FcgocgovFWevPiVjhZb1DTiFuVpCMX1wm6A6RQhLe4o8coCi/nfWi1L5/5cIAAAAASUVORK5CYII=") 3 2,pointer}
+  input:not([type="range"]),textarea{cursor:text}
+}
 </style>
 </head>
 <body>
@@ -116,7 +121,16 @@ var d=document,R=matchMedia('(prefers-reduced-motion:reduce)').matches,$=functio
 d.documentElement.classList.add('js');
 var D=window.SITE||{projects:[],collections:[]},E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var sx=D.stats||{};[['st-p','projects'],['st-y','years'],['st-v','views']].forEach(function(p){if(sx[p[1]]!=null)$('#'+p[0])[0].textContent=sx[p[1]]});
-function th(p,v){return '<div class="th'+(v?' v':'')+'">Thumbnail pending'+(p.thumb?'<img src="'+E(p.thumb)+'" alt="'+E(p.alt||p.title||p.label)+'" loading="lazy" onerror="this.remove()">':'')+(p.tag?'<span class="pill">'+E(p.tag)+'</span>':'')+'</div>'}
+function th(p,v){
+  var youtube=String(p.url||'').match(/^https?:\/\/youtu\.be\/([\w-]{11})(?:[?#/]|$)/i);
+  var cover=p.thumb||(youtube?'https://i.ytimg.com/vi/'+youtube[1]+'/hqdefault.jpg':'');
+  var tone={fellowship:'#433953',promo:'#62362d',sports:'#21473f',events:'#414355'}[String(p.category||'').toLowerCase()]||'#4b353e';
+  return '<div class="th'+(v?' v':'')+'" style="background:radial-gradient(ellipse at 28% 12%,'+tone+',transparent 72%),linear-gradient(150deg,#242124,#111113)">'+
+    '<span aria-hidden="true" style="display:grid;place-items:center;width:48px;height:48px;border:1px solid #eee7db;border-radius:50%;padding-left:3px;color:#eee7db;font-size:16px;letter-spacing:0">&#9654;</span>'+
+    (cover?'<img src="'+E(cover)+'" alt="'+E(p.alt||'')+'" loading="lazy" onerror="this.remove()">':'')+
+    (p.tag?'<span class="pill">'+E(p.tag)+'</span>':'')+
+    '</div>';
+}
 $('#tm')[0].innerHTML=(D.testimonials||[]).map(function(x){var q=String(x.quote||'');return '<blockquote class="rv"><p>'+(q.charAt(0)==='['?E(q):'&ldquo;'+E(q)+'&rdquo;')+'</p><span class="m">'+E(x.name)+(x.handle?' ('+E(x.handle)+')':'')+'</span></blockquote>'}).join('');
 var ct=D.contact||{},cl=[],IC={email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',whatsapp:'<path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9.2 8.4c-.3 2.9 2.7 5.9 5.8 6.2l1.2-1.4-1.9-1-.9.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.9-1-1.9z"/>',instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>',tiktok:'<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.3 2.5 2.2 4.3 5 4.5"/>'};
 function ic(k,h,l,x){cl.push('<a class="ic" href="'+h+'" aria-label="'+l+'" title="'+l+'"'+(x?' target="_blank" rel="noopener"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg></a>')}
