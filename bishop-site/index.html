@@ -119,10 +119,32 @@ footer{margin-top:clamp(56px,9vw,104px);border-top:1px solid var(--ln);padding:2
   .bishop-stage{aspect-ratio:1.46}
 }
 @media(max-width:365px){.hero h1.hero-title{font-size:2.2rem}}
+
+.hero-title-cut{--cycle:6.8s}
+.cut-space{visibility:hidden}
+.cut-face{position:absolute;inset:0;padding:inherit;color:#161012;background:#ff775a}
+.hero-title-cut::before{display:none}
+.cut-left{clip-path:polygon(9% 0,69% 0,36% 100%,0 100%)}
+.cut-right{clip-path:polygon(69% 0,100% 0,91% 100%,36% 100%)}
+.cut-blade{position:absolute;left:51%;top:-20%;width:3px;height:140%;background:#fff5dc;transform-origin:top;opacity:0;pointer-events:none}
+.hero-title-payoff{position:relative;margin-left:.07em}
+.hero-title-payoff::before,.hero-title-payoff::after{content:"";position:absolute;top:.07em;bottom:.11em;width:.095em;border-block:2px solid currentColor;opacity:.7;pointer-events:none}
+.hero-title-payoff::before{left:-.1em;border-left:2px solid}
+.hero-title-payoff::after{right:-.11em;border-right:2px solid}
 @media(prefers-reduced-motion:no-preference){
-  .hero-title-cut{animation:splice-in .42s cubic-bezier(.18,.8,.24,1) both}
-  @keyframes splice-in{from{transform:translateX(.12em) rotate(-11deg)}to{transform:rotate(-5deg)}}
+.cut-left{animation:slice-left var(--cycle) infinite}
+.cut-right{animation:slice-right var(--cycle) infinite}
+.cut-blade{animation:slice-blade var(--cycle) infinite}
+.hero-title-payoff{animation:grip-type 6.8s infinite;transform-origin:center}
+.hero-title-payoff::before{--reach:-.21em;animation:grip 6.8s infinite}
+.hero-title-payoff::after{--reach:.21em;animation:grip 6.8s infinite}
+@keyframes slice-left{0%,6%,55%,100%{transform:none}17%,37%{transform:translate(-.038em,-.09em)}}
+@keyframes slice-right{0%,6%,55%,100%{transform:none}17%,37%{transform:translate(.038em,.09em)}}
+@keyframes slice-blade{0%,4%,24%,100%{opacity:0;transform:skewX(-28deg) scaleY(0)}9%{opacity:1}17%{opacity:.95;transform:skewX(-28deg) scaleY(1)}23%{opacity:0;transform:skewX(-28deg) scaleY(1)}}
+@keyframes grip{0%,19%,92%,100%{opacity:.12;transform:translateX(var(--reach))}32%,73%{opacity:1;transform:none}}
+@keyframes grip-type{0%,23%,92%,100%{transform:none}34%,73%{transform:scale(.974,1.025)}}
 }
+
 </style>
 </head>
 <body>
@@ -133,7 +155,7 @@ footer{margin-top:clamp(56px,9vw,104px);border-top:1px solid var(--ln);padding:2
 <div class="hero-copy">
   <p class="hero-role">BISHOP / VIDEO EDITOR</p>
   <h1 class="hero-title" aria-label="I cut stories that hold attention.">
-    <span class="hero-title-setup" aria-hidden="true">I <b class="hero-title-cut">cut</b> stories that</span>
+    <span class="hero-title-setup" aria-hidden="true">I <b class="hero-title-cut"><span class="cut-space">cut</span><span class="cut-face cut-left">cut</span><span class="cut-face cut-right">cut</span><i class="cut-blade"></i></b> stories that</span>
     <em class="hero-title-payoff" aria-hidden="true">hold attention.</em>
   </h1>
   <p class="lead">Cinematic editing for brands, creators, and events.</p>
@@ -343,6 +365,24 @@ $('.mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b
   if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(stage);
   else addEventListener('resize',redraw);
   redraw();
+})();
+</script>
+<script>
+(() => {
+  const cut = document.querySelector('.hero-title-cut');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastSlice = -Infinity;
+  function slice() {
+    const now = performance.now();
+    if (reduced.matches || now - lastSlice < 750) return;
+    lastSlice = now;
+    for (const part of cut.querySelectorAll('.cut-face,.cut-blade')) {
+      for (const animation of part.getAnimations()) animation.currentTime = 290;
+    }
+  }
+  cut.addEventListener('pointerenter', slice);
+  cut.addEventListener('pointermove', slice);
+  cut.addEventListener('pointerdown', slice);
 })();
 </script>
 </body>
